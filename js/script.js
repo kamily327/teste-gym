@@ -170,6 +170,8 @@ sendForm.addEventListener('click' , function(e){
          
       }
 
+
+
    inputForm.forEach(input => {
       if(input.value.trim() === ''){
          isTudoPreenchido = false
@@ -180,16 +182,19 @@ sendForm.addEventListener('click' , function(e){
 
     if(isTudoPreenchido){
       form.classList.add('hidden')
-      containerMatricula.classList.remove('hidden')
+      containerMatricula.classList.remove('hidden');
+
+      inputForm.forEach(input =>{
+         input.value =''
+      });
+
+       selectForm.value = ''
     }
     else {
        alert('ERRO: PREENCHA TODOS OS CAMPOS OBRIGATÓRIOS')
     
        return false;
     }
-
-    document.querySelectorAll('.inputForm').value = ''
-    document.getElementById('selectForm').value = ''
   }
  dadosForm() 
 }
