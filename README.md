@@ -23,14 +23,21 @@ A página inclui seções essenciais para conversão e informação: Header fixo
 - **Header Fixo:** Navegação persistente com transição de menu para mobile (`Hamburger Toggle`).
 - **Cards Dinâmicos:** Uso de efeitos `hover` e `transition` para melhorar a experiência do usuário (UX).
 - **Modal de Cadastro:** Formulario com validação de campos obrigatórios e feedback de sucesso.
-- **Estrutura Semântica:** Uso correto de tags <header>, <main>, <section>, <nav> para SEO e acessibilidade.
+- **Estrutura Semântica:** Uso correto de tags `<header>`, `<main>`,` <section>`, `<nav>` para SEO e acessibilidade.
+
 
 ## 🚀 Como Executar o Projeto
 
 1.  **Clone o Repositório:**
     ```bash
-    git clone : https://github.com/kamily327/gym-move.git
+    git clone [https://github.com/kamily327/gym-move.git](https://github.com/kamily327/gym-move.git)
     ```
+2.  **Navegue até a pasta do projeto:**
+    ```bash
+    cd gym-site
+    ```
+3.  **Abra o arquivo `index.html`** diretamente no seu navegador.
+
 
 ## 📧 Contato
 
