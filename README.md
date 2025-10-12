@@ -30,7 +30,7 @@ A página inclui seções essenciais para conversão e informação: Header fixo
 
 1.  **Clone o Repositório:**
     ```bash
-    git clone [https://github.com/kamily327/gym-move.git](https://github.com/kamily327/gym-move.git)
+    git clone [https://github.com/kamily327/gym-move.git]
     ```
 2.  **Navegue até a pasta do projeto:**
     ```bash
