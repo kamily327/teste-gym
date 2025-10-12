@@ -8,20 +8,19 @@ const depoimentoContent = [{
 },
 
  {
-  texto: '“Achava academia chato, mas com os treinos e o apoio que recebo aqui, virei outra pessoa. Tenho mais disposição, perdi peso e não me sinto sozinho no processo. É uma experiência de verdade, não só máquinas.”',
-  image: '../image/depo02.jpg',
-  nome:'Fernando Silva',
-  tempo: 'Aluno há 2 anos',
-  alt: 'Fernando Silva' ,
-
+    texto: '“Achava academia chato, mas com os treinos e o apoio que recebo aqui, virei outra pessoa. Tenho mais disposição, perdi peso e não me sinto sozinho no processo. É uma experiência de verdade, não só máquinas.”',
+    image: '../image/depo02.jpg',
+    nome:'Fernando Silva',
+    tempo: 'Aluno há 2 anos',
+    alt: 'Fernando Silva' ,
  },
 
  {
- texto: '“Eu nunca tinha feito musculação antes, mas aqui o ambiente é leve e os profissionais realmente entendem o que fazem. O treino é personalizado e cada evolução é acompanhada de perto. Recomendo demais!”',
- image: '../image/depo03.jpg',
- nome:'Lucas Talles',
- tempo: 'Aluno há 6 meses',
- alt: 'Lucas Talles' ,
+   texto: '“Eu nunca tinha feito musculação antes, mas aqui o ambiente é leve e os profissionais realmente entendem o que fazem. O treino é personalizado e cada evolução é acompanhada de perto. Recomendo demais!”',
+   image: '../image/depo03.jpg',
+   nome:'Lucas Talles',
+   tempo: 'Aluno há 6 meses',
+   alt: 'Lucas Talles' ,
 }];
 
 
@@ -47,7 +46,7 @@ contentDepoiment.innerHTML = `
            </div>
 
            <div class="flex items-center p-3 gap-3">
-             <img src="${depoimento.image}" alt="" class="w-[60px] h-[60px] object-cover rounded-full">
+             <img src="${depoimento.image}" alt="${depoimento.alt}" class="w-[60px] h-[60px] object-cover rounded-full">
              <div class="">
                <p class="font-bold text-[#ccc]">${depoimento.nome}</p>
                <p class="text-[0.9rem] text-[#aaa]">
@@ -58,26 +57,27 @@ contentDepoiment.innerHTML = `
 
 }
 
-
 const arrowEsquerda = document.getElementById('arrowLeft');
 const arrowDireita = document.getElementById('arrowRight');
 
-const bolinhaOne = document.getElementById('bolinha1');
-const bolinhaTwo = document.getElementById('bolinha2');
-const bolinhaThree = document.getElementById('bolinha3');
+const bolinhaOne = document.getElementById('bolinhaOne');
+const bolinhaTwo = document.getElementById('bolinhaTwo');
+const bolinhaThree = document.getElementById('bolinhaThree');
 
 bolinhaOne.addEventListener('click', function() {
   indiceAtual = 0;
-  bolinhaOne.classList.add('bg-orange-400');
-  bolinhaTwo.classList.remove('bg-orange-400');
-  bolinhaThree.classList.remove('bg-orange-400');
+    bolinhaOne.classList.add('bg-orange-400');
+    bolinhaTwo.classList.remove('bg-orange-400');
+    bolinhaThree.classList.remove('bg-orange-400');
+
+  mostrarDepoimento()
 });
 
 bolinhaTwo.addEventListener('click', function() {
   indiceAtual = 1;
-     bolinhaOne.classList.remove('bg-orange-400');
-  bolinhaTwo.classList.add('bg-orange-400');
-  bolinhaThree.classList.remove('bg-orange-400');
+    bolinhaOne.classList.remove('bg-orange-400');
+    bolinhaTwo.classList.add('bg-orange-400');
+    bolinhaThree.classList.remove('bg-orange-400');
 
   mostrarDepoimento();
 });
@@ -89,10 +89,6 @@ bolinhaThree.addEventListener('click', function() {
     bolinhaThree.classList.add('bg-orange-400');
   mostrarDepoimento();
 });
-
-  
-
-
 arrowDireita.addEventListener('click' , function(){
     indiceAtual++;
 
@@ -103,9 +99,6 @@ arrowDireita.addEventListener('click' , function(){
     mostrarDepoimento()
   
 })
-
-
-
  arrowEsquerda.addEventListener('click' , function(){
        indiceAtual--;
 
@@ -116,14 +109,8 @@ arrowDireita.addEventListener('click' , function(){
        mostrarDepoimento()
       
     });
-
     mostrarDepoimento() 
-
-      
-  
-
 });
-
 
 // MENU MOBILE
 let menuToggle = document.getElementById('menuToggle');
@@ -152,3 +139,66 @@ menuX.addEventListener('click' , function(){
       menuX.classList.add('hidden')
       menuList.classList.add('hidden')
 });
+
+const form = document.getElementById('formCadastro');
+
+const btn = document.querySelectorAll('.btnForm');
+const removeForm = document.querySelector('.removeForm')
+removeForm.addEventListener('click' , function(){
+   form.classList.add('hidden')
+})
+btn.forEach(button =>{
+   button.addEventListener('click' , function(){
+     form.classList.remove('hidden')
+   })
+})
+
+
+const sendForm = document.getElementById('sendForm');
+
+sendForm.addEventListener('click' , function(e){
+  e.preventDefault()
+
+  function dadosForm (){
+
+   let inputForm = document.querySelectorAll('.inputForm');
+   let selectForm = document.getElementById('selectForm');
+   let isTudoPreenchido = true
+
+      if(selectForm.value === ''){
+         isTudoPreenchido = false
+         
+      }
+
+   inputForm.forEach(input => {
+      if(input.value.trim() === ''){
+         isTudoPreenchido = false
+       
+      }
+
+   });
+
+    if(isTudoPreenchido){
+      form.classList.add('hidden')
+      containerMatricula.classList.remove('hidden')
+    }
+    else {
+       alert('ERRO: PREENCHA TODOS OS CAMPOS OBRIGATÓRIOS')
+    
+       return false;
+    }
+
+    document.querySelectorAll('.inputForm').value = ''
+    document.getElementById('selectForm').value = ''
+  }
+ dadosForm() 
+}
+)
+
+
+const btnMatricula = document.getElementById('fecharMatricula');
+const containerMatricula = document.getElementById('containerMatricula');
+
+btnMatricula.addEventListener('click' , function(){
+     containerMatricula.classList.add('hidden');
+})
